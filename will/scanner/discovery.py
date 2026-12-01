@@ -2,6 +2,7 @@
 Host discovery - ping sweep and network reconnaissance
 """
 
+import platform
 import subprocess
 import socket
 import ipaddress
@@ -14,6 +15,16 @@ from will.core.config import Config
 from will.models.host import Host, HostStatus
 
 logger = get_logger(__name__)
+
+
+def _ping_args(ip: str, timeout: float):
+    sec = max(1, int(timeout))
+    sysname = platform.system()
+    if sysname == "Windows":
+        return ["ping", "-n", "1", "-w", str(sec * 1000), ip]
+    if sysname == "Darwin":
+        return ["ping", "-c", "1", "-W", str(sec * 1000), ip]
+    return ["ping", "-c", "1", "-W", str(sec), ip]
 
 
 @dataclass
@@ -114,7 +125,7 @@ class PingSweeper:
         """ICMP ping using system ping command"""
         try:
             result = subprocess.run(
-                ['ping', '-c', '1', '-W', str(int(self.timeout)), ip],
+                _ping_args(ip, self.timeout),
                 capture_output=True,
                 text=True,
                 timeout=self.timeout + 1,
@@ -215,11 +226,14 @@ class HostDiscovery:
     
     def _get_hostname(self, ip: str) -> Optional[str]:
         """Get hostname via reverse DNS"""
+        old = socket.getdefaulttimeout()
+        socket.setdefaulttimeout(1.5)
         try:
-            hostname = socket.gethostbyaddr(ip)[0]
-            return hostname
+            return socket.gethostbyaddr(ip)[0]
         except (socket.herror, socket.gaierror, OSError):
             return None
+        finally:
+            socket.setdefaulttimeout(old)
     
     def _get_mac(self, ip: str) -> Optional[str]:
         """Get MAC address from ARP table"""

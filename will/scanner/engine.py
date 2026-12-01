@@ -33,12 +33,19 @@ class ScanEngine:
 
     def scan(self, target: Optional[str] = None, scan_type: str = "default",
              grab_banners: bool = True, check_vulns: bool = True,
-             scan_udp: bool = False, progress_callback: Optional[Callable] = None) -> ScanResult:
+             scan_udp: bool = False, force: bool = False,
+             progress_callback: Optional[Callable] = None) -> ScanResult:
         callback = progress_callback if progress_callback is not None else self.progress_callback
         if target is None:
             target = self.discovery.get_local_network()
         result = ScanResult(target=target, mode=self.config.mode.value)
         logger.info(f"[*] Scan started: {target} (mode={self.config.mode.display_name}, udp={scan_udp})")
+        try:
+            if scan_type == "full" and not force and ipaddress.ip_network(target, strict=False).num_addresses > 1:
+                logger.warning("full-скан по сети отключён (слишком долго); применяю deep")
+                scan_type = "deep"
+        except ValueError:
+            pass
         hosts = self._resolve_targets(target)
         total = len(hosts)
         for idx, host in enumerate(hosts, 1):
