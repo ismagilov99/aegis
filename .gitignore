@@ -16,3 +16,4 @@ SWILL_Reports/
 .will/
 .venv/
 venv/
+.coverage
