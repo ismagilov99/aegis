@@ -48,14 +48,14 @@ class AlertEngine:
     def _send(self, msg: str) -> None:
         if self.notify:
             try:
-                subprocess.run(["termux-notification", "--title", "SWILL", "--content", msg],
+                subprocess.run(["termux-notification", "--title", "AEGIS", "--content", msg],
                                capture_output=True, timeout=3)
             except (OSError, subprocess.SubprocessError):
                 pass
         if self.telegram_token and self.telegram_chat:
             try:
                 url = f"https://api.telegram.org/bot{self.telegram_token}/sendMessage"
-                data = json.dumps({"chat_id": self.telegram_chat, "text": f"SWILL: {msg}"}).encode()
+                data = json.dumps({"chat_id": self.telegram_chat, "text": f"AEGIS: {msg}"}).encode()
                 req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
                 urllib.request.urlopen(req, timeout=5)
             except Exception:

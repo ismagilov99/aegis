@@ -1,5 +1,5 @@
 """
-SWILL - Network Security Auditor & System Monitor
+AEGIS - Network Security Auditor & System Monitor
 Version: 2.0.0
 Modes: Core | Tactical | Strategic
 """

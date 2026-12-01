@@ -1,4 +1,4 @@
-# ⚡ SWILL — Network Security Auditor & System Monitor
+# ⚡ AEGIS — Network Security Auditor & System Monitor
 
 Модульный инструмент для аудита сетей и мониторинга системы. Работает в Termux (Android, без root) и на ПК (Linux/macOS/Windows).
 
@@ -43,7 +43,7 @@ python -m will config init
 python -m will config show
 ```
 
-Отчёты сохраняются в `~/storage/shared/SWILL_Reports/` (или `~/swill_reports/`).
+Отчёты сохраняются в `~/storage/shared/AEGIS_Reports/` (или `~/aegis_reports/`).
 
 ## Тесты
 

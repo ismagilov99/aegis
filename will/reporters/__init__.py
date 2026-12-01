@@ -11,7 +11,7 @@ __all__ = ["JsonReporter", "HtmlReporter", "SarifReporter", "ensure_output_dir"]
 
 def ensure_output_dir(config: Config) -> str:
     preferred = config.report_output_dir
-    fallback = os.path.expanduser("~/swill_reports")
+    fallback = os.path.expanduser("~/aegis_reports")
     for path in (preferred, fallback):
         try:
             os.makedirs(path, exist_ok=True)

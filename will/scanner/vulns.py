@@ -56,7 +56,14 @@ class VulnerabilityChecker:
                     source="port-risk-db", confidence=60,
                 ))
         vulns.extend(self._active_checks(host))
-        return vulns
+        seen = set()
+        uniq = []
+        for v in vulns:
+            if v.title in seen:
+                continue
+            seen.add(v.title)
+            uniq.append(v)
+        return uniq
 
     def _active_checks(self, host: Host) -> List[Vulnerability]:
         out: List[Vulnerability] = []
@@ -165,15 +172,25 @@ class VulnerabilityChecker:
                         return Vulnerability(
                             title=f"Deprecated TLS version in use: {version}", severity="Medium",
                             description="Upgrade to TLS 1.2+", source="active-probe", confidence=90)
-                    cert = ss.getpeercert()
-                    if cert:
-                        issuer = dict(x[0] for x in cert.get("issuer", []))
-                        subject = dict(x[0] for x in cert.get("subject", []))
-                        if issuer.get("commonName") and issuer.get("commonName") == subject.get("commonName"):
-                            return Vulnerability(
-                                title="Self-signed TLS certificate", severity="Low",
-                                description="Certificate issuer equals subject",
-                                source="active-probe", confidence=80)
+        except Exception:
+            return None
+        try:
+            vctx = ssl.create_default_context()
+            vctx.check_hostname = False
+            vctx.verify_mode = ssl.CERT_REQUIRED
+            with socket.create_connection((ip, port), timeout=self.timeout) as sock:
+                with vctx.wrap_socket(sock, server_hostname=ip) as ss:
+                    cert = ss.getpeercert() or {}
+            issuer = dict(x[0] for x in cert.get("issuer", []))
+            subject = dict(x[0] for x in cert.get("subject", []))
+            if issuer.get("commonName") and issuer.get("commonName") == subject.get("commonName"):
+                return Vulnerability(title="Self-signed TLS certificate", severity="Low",
+                                     description="Certificate issuer equals subject",
+                                     source="active-probe", confidence=80)
+        except ssl.SSLCertVerificationError:
+            return Vulnerability(title="Self-signed or untrusted TLS certificate", severity="Low",
+                                 description="Chain not trusted by system store",
+                                 source="active-probe", confidence=70)
         except Exception:
             pass
         return None

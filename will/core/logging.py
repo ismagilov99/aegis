@@ -1,5 +1,5 @@
 """
-Logging configuration for SWILL Network Auditor
+Logging configuration for AEGIS Network Auditor
 """
 
 import logging

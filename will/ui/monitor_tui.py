@@ -1,4 +1,4 @@
-"""Живой монитор SWILL: единая тема НЕОН, без клавиш, стабильный rich-рендер"""
+"""Живой монитор AEGIS: единая тема НЕОН, без клавиш, стабильный rich-рендер"""
 
 import json
 import os
@@ -28,10 +28,10 @@ BATT_RU = {"discharging": "разряд", "charging": "заряд", "full": "п�
 VIEWS = ["main", "graphs", "sensors"]
 
 LIVE_HTML = """<!DOCTYPE html><html><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="2"><title>SWILL Live</title>
+<meta http-equiv="refresh" content="2"><title>AEGIS Live</title>
 <style>body{background:#0a0e14;color:#3f6;font-family:monospace;padding:16px}
 pre{font-size:14px;white-space:pre-wrap}</style></head>
-<body><h1>⚡ SWILL Live Monitor</h1><pre id="out">loading…</pre>
+<body><h1>⚡ AEGIS Live Monitor</h1><pre id="out">loading…</pre>
 <script>fetch('snapshot.json').then(r=>r.json()).then(d=>{
 document.getElementById('out').textContent=JSON.stringify(d,null,2);});</script>
 </body></html>"""
@@ -87,7 +87,7 @@ def render(s, procs, cpu_h, mem_h, rx_h, tx_h, top, flash, eco, view, extra, int
         return seg
 
     head = Text()
-    head.append("⚡ SWILL · МОНИТОР ", style=f"bold {T['a']}")
+    head.append("⚡ AEGIS · МОНИТОР ", style=f"bold {T['a']}")
     head.append(f"[{T['name']}] ", style=T["g"])
     head.append("🌱ECO" if eco else "⚡NORM", style="yellow" if eco else T["g"])
     head.append(f"\n🕒 {s.time_str.split()[1]}  ⏱{_up(s.uptime_s)}  🌙{s.midnight}", style="dim")

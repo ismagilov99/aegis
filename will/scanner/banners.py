@@ -91,7 +91,7 @@ class BannerGrabber:
                 ctx.check_hostname = False
                 ctx.verify_mode = ssl.CERT_NONE
                 s = ctx.wrap_socket(s, server_hostname=ip)
-            req = f"HEAD / HTTP/1.0\r\nHost: {ip}\r\nUser-Agent: SWILL-Auditor\r\n\r\n"
+            req = f"HEAD / HTTP/1.0\r\nHost: {ip}\r\nUser-Agent: AEGIS-Auditor\r\n\r\n"
             s.send(req.encode())
             data = s.recv(1024).decode(errors="ignore")
             lines = [l for l in data.split("\n") if l.strip()]

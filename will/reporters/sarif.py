@@ -41,7 +41,7 @@ class SarifReporter:
             "version": "2.1.0",
             "runs": [{
                 "tool": {"driver": {
-                    "name": "SWILL", "version": "2.0.0",
+                    "name": "AEGIS", "version": "2.0.0",
                     "informationUri": "https://github.com/ismagilov99/termux-utils",
                     "rules": list(rules.values()),
                 }},

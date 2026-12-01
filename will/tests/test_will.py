@@ -1,4 +1,4 @@
-"""Unit tests for SWILL core, scanner, reporters"""
+"""Unit tests for AEGIS core, scanner, reporters"""
 
 import json
 import os
@@ -87,6 +87,6 @@ def test_sarif_export(tmp_path):
     with open(path) as f:
         data = json.load(f)
     assert data["version"] == "2.1.0"
-    assert data["runs"][0]["tool"]["driver"]["name"] == "SWILL"
+    assert data["runs"][0]["tool"]["driver"]["name"] == "AEGIS"
     assert len(data["runs"][0]["results"]) == 1
     assert data["runs"][0]["results"][0]["level"] == "error"

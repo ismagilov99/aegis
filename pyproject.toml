@@ -3,17 +3,17 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "swill"
+name = "aegis"
 version = "2.0.0"
 description = "Network Security Auditor & System Monitor for Termux (no root) and PC"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "ismagilov99" }]
 dependencies = ["rich>=13.0", "click>=8.0"]
 
 [project.scripts]
-swill = "will.cli:main"
+aegis = "will.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["will*"]

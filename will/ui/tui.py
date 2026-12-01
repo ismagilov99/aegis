@@ -1,4 +1,4 @@
-"""Rich-based terminal UI for SWILL"""
+"""Rich-based terminal UI for AEGIS"""
 
 from rich.console import Console
 from rich.table import Table
@@ -18,7 +18,7 @@ SEV_ORDER = {"Info": 0, "Low": 1, "Medium": 2, "High": 3, "Critical": 4}
 
 def print_banner(config: Config) -> None:
     text = (
-        f"[bold cyan]⚡ SWILL[/] [dim]v2.0[/]  Network Security Auditor\n"
+        f"[bold cyan]⚡ AEGIS[/] [dim]v2.0[/]  Network Security Auditor\n"
         f"[green]Mode:[/] [bold]{config.mode.display_name}[/]  [dim]{config.mode.description}[/]\n"
         f"[dim]Features available: {len(config.get_features())}[/]"
     )

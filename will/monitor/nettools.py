@@ -8,7 +8,7 @@ import urllib.request
 import json
 from typing import Optional, Dict, Any, List, Tuple
 
-_UA = {"User-Agent": "SWILL-Auditor/2.0"}
+_UA = {"User-Agent": "AEGIS-Auditor/2.0"}
 
 
 def _get(url: str, timeout: float = 20.0) -> Optional[bytes]:

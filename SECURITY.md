@@ -1,7 +1,7 @@
 # Security Policy
 
 ## Authorized use only
-SWILL is a defensive auditing tool. Use it **only** on networks and devices you own
+AEGIS is a defensive auditing tool. Use it **only** on networks and devices you own
 or have explicit written permission to test. Unauthorized scanning is illegal.
 
 ## Reporting a vulnerability

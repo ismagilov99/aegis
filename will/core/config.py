@@ -64,7 +64,7 @@ class Config:
     monitor_refresh_interval: int = 10
     monitor_eco_interval: int = 20
     monitor_eco_threshold: int = 50
-    report_output_dir: str = field(default_factory=lambda: os.path.expanduser("~/storage/shared/SWILL_Reports"))
+    report_output_dir: str = field(default_factory=lambda: os.path.expanduser("~/storage/shared/AEGIS_Reports"))
     report_format: str = "html"
     wifi_interface: Optional[str] = None
     wifi_monitor_mode: bool = False
@@ -141,7 +141,7 @@ def save_default_config(path: str = DEFAULT_CONFIG_PATH) -> str:
         '[general]\nmode = "core"\ntheme = "hacker"\nverbose = false\n\n'
         '[scanner]\ntimeout = 3.0\nworkers = 20\n\n'
         '[monitor]\nrefresh_interval = 10\neco_interval = 20\neco_threshold = 50\n\n'
-        '[report]\noutput_dir = "~/storage/shared/SWILL_Reports"\nformat = "html"\n'
+        '[report]\noutput_dir = "~/storage/shared/AEGIS_Reports"\nformat = "html"\n'
     )
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)

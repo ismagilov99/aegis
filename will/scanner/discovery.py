@@ -181,6 +181,15 @@ class PingSweeper:
         return PingResult(ip=ip, alive=False, method="tcp")
 
 
+OUI = {
+    "a0:f3:c1": "TP-Link", "14:cc:20": "TP-Link", "50:c7:bf": "TP-Link",
+    "64:09:80": "Xiaomi", "9c:99:a0": "Xiaomi",
+    "00:e0:fc": "Huawei", "48:db:50": "Huawei",
+    "a4:83:e7": "Apple", "3c:22:fb": "Apple",
+    "94:35:0a": "Samsung", "3c:6a:a7": "Intel",
+}
+
+
 class HostDiscovery:
     """High-level host discovery orchestrator"""
     
@@ -218,8 +227,8 @@ class HostDiscovery:
                 )
                 # Try to get hostname
                 host.hostname = self._get_hostname(pr.ip)
-                # Try to get MAC address
                 host.mac = self._get_mac(pr.ip)
+                host.vendor = self._vendor(host.mac)
                 hosts.append(host)
         
         return hosts
@@ -249,6 +258,11 @@ class HostDiscovery:
             pass
         return None
     
+    def _vendor(self, mac):
+        if not mac:
+            return "Unknown"
+        return OUI.get(mac.lower()[:8], "Unknown")
+
     def get_local_network(self) -> str:
         """Auto-detect local network CIDR"""
         try:

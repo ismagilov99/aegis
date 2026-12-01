@@ -9,7 +9,7 @@ PY=$(command -v python3 || command -v python)
 "$PY" -m pip install -r requirements.txt
 "$PY" -m will config init || true
 echo ""
-echo "SWILL installed. Try:"
+echo "AEGIS installed. Try:"
 echo "  python -m will scan -t 192.168.1.0/24"
 echo "  python -m will monitor"
 echo "  python -m will web"

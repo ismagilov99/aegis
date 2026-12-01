@@ -1,10 +1,10 @@
 """
-Custom exceptions for SWILL Network Auditor
+Custom exceptions for AEGIS Network Auditor
 """
 
 
 class WILLException(Exception):
-    """Base exception for all SWILL errors"""
+    """Base exception for all AEGIS errors"""
     pass
 
 

@@ -1,5 +1,5 @@
 """
-Data models for SWILL Network Auditor
+Data models for AEGIS Network Auditor
 """
 
 from .host import Host, HostStatus

@@ -1,4 +1,4 @@
-"""SWILL command-line interface"""
+"""AEGIS command-line interface"""
 
 import os
 import click
@@ -13,10 +13,10 @@ from will.ui import tui
 
 
 @click.group(invoke_without_command=True)
-@click.version_option(__version__, prog_name="SWILL")
+@click.version_option(__version__, prog_name="AEGIS")
 @click.pass_context
 def main(ctx):
-    """SWILL - Network Security Auditor & System Monitor"""
+    """AEGIS - Network Security Auditor & System Monitor"""
     if ctx.invoked_subcommand is None:
         if not is_interactive():
             click.echo(ctx.get_help())
@@ -27,7 +27,7 @@ def main(ctx):
         ctx.invoke(scan, target=target or None, mode=mode, scan_type="default",
                    timeout=None, workers=None, no_banners=False, no_vulns=False,
                    no_html=False, no_json=False, sarif=False, udp=udp,
-                   min_severity="Info", only_findings=False, verbose=False, config=None)
+                   min_severity="Info", only_findings=False, verbose=False, config_file=None)
 
 
 @main.command()
@@ -130,19 +130,10 @@ def kill(pid, force):
 @click.option("--host", default="127.0.0.1")
 def web(port, host):
     """Serve reports in browser (local only by default)"""
-    import functools
-    import http.server
-    import socketserver
+    from will.reporters.webdash import serve_web
     out_dir = ensure_output_dir(get_config())
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=out_dir)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer((host, port), handler) as httpd:
-        tui.console.print(f"[bold green]Reports server:[/] http://{host}:{port}")
-        tui.console.print(f"[dim]Serving {out_dir} — open this URL in your phone browser. Ctrl+C to stop.[/]")
-        try:
-            httpd.serve_forever()
-        except KeyboardInterrupt:
-            tui.console.print("\n[yellow]Server stopped.[/]")
+    tui.console.print(f"[bold green]Dashboard:[/] http://{host}:{port}")
+    serve_web(out_dir, host=host, port=port)
 
 
 @main.command()

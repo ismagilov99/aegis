@@ -309,11 +309,11 @@ def collect(sample_cpu=True, reports_dirs=None) -> SystemSnapshot:
     s.swap_total_mb, s.swap_used_mb = st // 1024, (st - sf) // 1024
     s.swap_percent = round((st - sf) / st * 100, 1) if st else None
     s.disk_percent = _disk()
-    s.battery_percent, s.battery_status, s.battery_temp = _battery()
+    s.battery_percent, s.battery_status, s.battery_temp = _cached("batt", _battery, ttl=10)
     s.local_ip = _local_ip()
     s.ext_ip = _cached("ext_ip", lambda: _http("https://ifconfig.me/ip") or "N/A", ttl=120)
-    s.ssid, s.wifi_signal = _wifi()
+    s.ssid, s.wifi_signal = _cached("wifi", _wifi, ttl=30)
     s.ping_ms = _ping()
-    dirs = reports_dirs or [os.path.expanduser("~/storage/shared/SWILL_Reports"), os.path.expanduser("~/swill_reports")]
+    dirs = reports_dirs or [os.path.expanduser("~/storage/shared/AEGIS_Reports"), os.path.expanduser("~/aegis_reports")]
     s.network_summary = _network_summary(dirs)
     return s

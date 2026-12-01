@@ -21,7 +21,7 @@ def main():
     rc = run([sys.executable, "-m", "compileall", "-q", "will"])
     if rc != 0:
         return rc
-    print("\nSWILL ready. Try:")
+    print("\nAEGIS ready. Try:")
     print("  python -m will scan -t 192.168.1.0/24")
     print("  python -m will monitor")
     print("  python -m will web")
