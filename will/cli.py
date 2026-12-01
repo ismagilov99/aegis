@@ -89,15 +89,13 @@ def scan(target, mode, scan_type, timeout, workers, no_banners, no_vulns, no_htm
 
 @main.command()
 @click.option("--interval", default=2.0, type=float)
-@click.option("--theme", type=click.Choice(["pro", "hacker", "kill"]), default=None)
 @click.option("--top", default=10, type=int)
-def monitor(interval, theme, top):
-    """Live system monitor dashboard"""
+@click.option("--rotate", is_flag=True, help="Авто-смена видов: главная/графики/датчики")
+@click.option("--rotate-interval", default=12.0, type=float)
+def monitor(interval, top, rotate, rotate_interval):
+    """Live system monitor dashboard (тема НЕОН)"""
     from will.ui.monitor_tui import run_monitor
-    config = get_config()
-    if theme:
-        config.theme = theme
-    run_monitor(config, interval=interval, top=top)
+    run_monitor(get_config(), interval=interval, top=top, rotate=rotate, rotate_interval=rotate_interval)
 
 
 @main.command()
@@ -283,3 +281,45 @@ def sensors():
     tui.console.print(f"📍 GPS: {sn.gps()}")
     tui.console.print(f"🔋 здоровье: {sn.battery_health()}")
     tui.console.print(f"🔒 VPN: {'активен' if sn.vpn_active() else 'нет'}")
+
+
+@main.command()
+@click.option("--minutes", default=5.0, type=float)
+def graphs(minutes):
+    """Графики метрик из истории (SQLite)"""
+    from rich.panel import Panel
+    from rich.console import Group
+    from will.monitor.history import History
+    from will.ui.graphs import big_graph
+    h = History()
+    rows = h.since(minutes)
+    h.close()
+    if not rows:
+        tui.console.print("[dim]История пуста (запустите monitor)[/]")
+        return
+    cpu = [r["cpu"] or 0 for r in rows]
+    mem = [r["mem"] or 0 for r in rows]
+    rx = [r["rx"] or 0 for r in rows]
+    w = min(48, tui.console.width - 6)
+    g = [tui.console.render_str("[dim]CPU %[/]")]
+    g += big_graph(cpu, width=w, style="green")
+    g.append(tui.console.render_str("[dim]ОЗУ %[/]"))
+    g += big_graph(mem, width=w, style="bright_green")
+    g.append(tui.console.render_str("[dim]СЕТЬ вх (отн.)[/]"))
+    g += big_graph(rx, width=w, style="yellow", maxval=max(rx) or 1)
+    tui.console.print(Panel(Group(*g), title=f"📉 ГРАФИКИ за {minutes:g} мин", border_style="bright_green"))
+
+
+@main.command()
+def net():
+    """Текущая сетевая активность (RX/TX) и VPN"""
+    import time as _t
+    from will.monitor.netio import NetIO, human
+    from will.monitor import sensors
+    n = NetIO()
+    n.sample()
+    _t.sleep(1.0)
+    s = n.sample()
+    tui.console.print(f"вх: {human(s.rx_bps)}   исх: {human(s.tx_bps)}")
+    tui.console.print(f"всего вх: {s.rx_total / 1048576:.1f}G   исх: {s.tx_total / 1048576:.1f}G")
+    tui.console.print(f"VPN: {'активен' if sensors.vpn_active() else 'нет'}")

@@ -45,6 +45,7 @@ def list_processes(top: int = 15) -> List[ProcessInfo]:
                     except ValueError:
                         continue
             procs.sort(key=lambda p: p.cpu, reverse=True)
+    procs = [p for p in procs if p.name.strip() != "ps"]
     return procs[:top]
 
 
